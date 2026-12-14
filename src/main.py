@@ -50,6 +50,8 @@ def hex_intersects_rect(cx,cy,a,rect):
     if(cx+a<r_left or cx-a>r_right or cy+half_h<r_bottom or cy-half_h>r_top):
         return False
     hex_verts=hex_vertices(cx,cy,a)
+
+    #print(hex_verts)
     for vx,vy in hex_verts:
         if(r_left<=vx<=r_right and r_bottom<=vy<=r_top):
             return True
@@ -57,6 +59,8 @@ def hex_intersects_rect(cx,cy,a,rect):
     for vx,vy in rect_verts:
         if is_present_hex(vx,vy,cx,cy,a):
             return True
+
+    #print(rect_verts)
     for i in range(6):
         h1=hex_verts[i]
         h2=hex_verts[(i+1)%6]
