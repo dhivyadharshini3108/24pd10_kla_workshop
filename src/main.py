@@ -55,7 +55,9 @@ def hex_intersects_rect(cx,cy,a,rect):
     for vx,vy in hex_verts:
         if(r_left<=vx<=r_right and r_bottom<=vy<=r_top):
             return True
+
     rect_verts=[(r_left,r_bottom),(r_right,r_bottom),(r_right,r_top),(r_left,r_top),]
+
     for vx,vy in rect_verts:
         if is_present_hex(vx,vy,cx,cy,a):
             return True
@@ -85,7 +87,7 @@ def solve(a,care_areas):
         rx,ry,rw,rh=rect
         min_col=math.floor((rx-a-x0)/dx)
         max_col=math.ceil((rx+rw+a-x0)/dx)
-        for col in range(min_col,max_col+1):
+        for col in range(min_col,max_col):
             cx=x0+col*dx
             if(col%2!=0):
                 y_offset=half_h
@@ -96,6 +98,7 @@ def solve(a,care_areas):
             for row in range(min_row,max_row+1):
                 if (col,row) in visited:
                     continue
+                
                 cy=y0+row*dy+y_offset
                 if(hex_intersects_rect(cx,cy,a,rect)):
                     visited.add((col,row))
@@ -112,3 +115,4 @@ if __name__=="__main__":
         all_outputs.append(shots)
     with open("outputs/milestone1_output.json","w") as out_file:
         json.dump(all_outputs,out_file,indent=2)
+
